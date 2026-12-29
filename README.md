@@ -15,7 +15,13 @@ No Cifra Club, a letra vem da página "letra" da música. Se ela não existir, a
 
 ## Instalação
 
-A extensão usa o Manifest V3 e é instalada manualmente, em navegadores baseados no Chromium (Chrome, Edge, Brave):
+A extensão usa o Manifest V3 e funciona em navegadores baseados no Chromium (Chrome, Edge, Brave).
+
+### Pela Chrome Web Store
+
+[Instale o Letras2Slides pela Chrome Web Store](https://chromewebstore.google.com/detail/letras2slides/pkbakmcdfjjakhfficaoecphgipjabdj?hl=pt-BR) e clique em **Usar no Chrome**.
+
+### Manual
 
 1. Baixe o projeto (`git clone` ou **Code > Download ZIP** e extraia).
 2. Abra `chrome://extensions`.
