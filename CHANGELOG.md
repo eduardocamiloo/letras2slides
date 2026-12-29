@@ -58,6 +58,7 @@
 ### Alterado:
 - A apresentação fica acima de qualquer anúncio da página.
 - O índice não muda mais de tamanho com `+` e `-`.
+- Novo ícone da extensão.
 
 ### Corrigido:
 - Barra de rolagem vertical que aparecia em alguns sites.
