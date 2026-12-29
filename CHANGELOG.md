@@ -47,3 +47,17 @@
 ### Alterado:
 - Manifesto da extensão foi movido para a raiz do projeto. Assim poderá ser carregado compactado.
 - Correção no erro de tela cheia que acontecia em algumas letras.
+
+## [1.3.0] - 29/12/2026
+### Adicionado:
+- Suporte aos sites Cifra Club, Vagalume e LyricFind.
+- O tamanho da letra é calculado automaticamente a partir do maior slide, com limite máximo, e vale para todos os slides. Se um slide muito grande deixasse a letra pequena demais, só ele encolhe.
+- O primeiro verso do próximo slide aparece em cinza, embaixo, no centro.
+- Vídeos e áudios da página são pausados ao abrir a apresentação.
+
+### Alterado:
+- A apresentação fica acima de qualquer anúncio da página.
+- O índice não muda mais de tamanho com `+` e `-`.
+
+### Corrigido:
+- Barra de rolagem vertical que aparecia em alguns sites.

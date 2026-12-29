@@ -1,7 +1,12 @@
 chrome.action.onClicked.addListener(async (tab) => {
-    chrome.scripting.executeScript({
+    const [{ result: alreadyOpen }] = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
         func: () => {
+            if (document.getElementById('l2s-overlay')) {
+                document.documentElement.requestFullscreen();
+                return true;
+            }
+
             document.addEventListener('fullscreenchange', (e) => {
                 e.stopPropagation();
             }, true);
@@ -15,8 +20,11 @@ chrome.action.onClicked.addListener(async (tab) => {
             }, true);
 
             document.documentElement.requestFullscreen();
+            return false;
         }
     });
+
+    if (alreadyOpen) return;
 
     await chrome.scripting.insertCSS({
         target: { tabId: tab.id },
@@ -25,19 +33,29 @@ chrome.action.onClicked.addListener(async (tab) => {
 
     await chrome.scripting.executeScript({
         target: { tabId: tab.id },
-        files: ["src/scripts/helpers.js", "src/scripts/functions.js"]
+        files: ["src/scripts/extractors.js", "src/scripts/helpers.js", "src/scripts/functions.js"]
     });
 
-    await chrome.scripting.executeScript({
+    const [{ result: started }] = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
-        func: () => {
+        func: async () => {
+            const lyrics = await getText().catch(() => []);
+            if (!lyrics.length) {
+                await document.exitFullscreen().catch(() => {});
+                alert("Letras2Slides: não encontrei a letra nesta página.");
+                return false;
+            }
+
             prepareScreen();
+            initFirstSlide(lyrics);
 
-            initFirstSlide(getText());
-
-            document.addEventListener("keydown", monitorKeys);
+            document.addEventListener("keydown", monitorKeys, true);
+            window.addEventListener("resize", fitFontSize);
+            return true;
         }
     });
+
+    if (!started) return;
 
     await chrome.scripting.executeScript({
         target: { tabId: tab.id },
